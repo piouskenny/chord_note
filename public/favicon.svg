@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171b26" />
+      <stop offset="100%" stop-color="#0e1015" />
+    </linearGradient>
+    <linearGradient id="amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#2c3345" stroke-width="4" />
+  <!-- Waveform / chord bars -->
+  <rect x="136" y="220" width="26" height="92" rx="13" fill="#f59e0b" opacity="0.45" />
+  <rect x="186" y="170" width="26" height="172" rx="13" fill="#f59e0b" opacity="0.72" />
+  <!-- Music note stem & flag -->
+  <path d="M262 128v196c-12-8-27-12-43-9-29 5-50 29-46 55 4 26 31 43 60 38 25-4 44-23 47-46V190l84-22v124c-12-8-27-12-43-9-27 5-46 27-43 51 4 24 29 39 56 35 23-4 41-21 44-42V112l-116 16z" fill="url(#amber)" />
+</svg>
