@@ -37,3 +37,8 @@ VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_key_here
 - `npm run dev` — Start Vite development server
 - `npm test` — Run Vitest unit tests
 - `npm run build` — Type-check (`tsc -b`) and build PWA production bundle to `dist/`
+
+## Deployment (Netlify / Vercel)
+
+- Vite injects `VITE_*` variables at **build time**. After adding `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in your host dashboard, trigger a fresh deploy (**Clear cache and deploy site** on Netlify).
+- [netlify.toml](netlify.toml) configures `npm run build` -> `dist`, SPA routing, `Cache-Control` for `/sw.js`, and `SECRETS_SCAN_OMIT_KEYS` so Netlify Secrets Scanning does not block the public Supabase publishable key bundled into the frontend.

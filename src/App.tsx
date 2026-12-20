@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { AlertTriangle, Disc3 } from 'lucide-react'
-import { isSupabaseConfigured, supabase } from './lib/supabase'
+import { isSupabaseConfigured, missingSupabaseEnvVars, supabase } from './lib/supabase'
 import { applyTheme, getInitialTheme, type ThemeMode } from './lib/theme'
 import {
   createSong,
@@ -187,9 +187,13 @@ export function App() {
             Supabase Environment Required
           </div>
           <p className="text-sm text-[var(--text-secondary)]">
-            Set <code className="font-mono-studio">VITE_SUPABASE_URL</code> and{' '}
-            <code className="font-mono-studio">VITE_SUPABASE_PUBLISHABLE_KEY</code> in{' '}
-            <code className="font-mono-studio">.env.local</code> to connect ChordNote.
+            Missing{' '}
+            <code className="font-mono-studio text-[var(--chord-text)]">
+              {missingSupabaseEnvVars.join(' and ')}
+            </code>
+            . Add them to <code className="font-mono-studio">.env.local</code> (local) or your
+            Netlify/Vercel environment settings, then trigger a fresh build/redeploy so Vite injects
+            them into the bundle.
           </p>
         </div>
       </div>
